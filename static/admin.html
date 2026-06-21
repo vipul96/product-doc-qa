@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Policy Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/admin.css" />
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <form id="login-form" class="login-card">
+      <h1>Admin sign in</h1>
+      <p>Add and manage product policy documents.</p>
+      <label>
+        Username
+        <input type="text" id="login-user" autocomplete="username" required />
+      </label>
+      <label>
+        Password
+        <input type="password" id="login-pass" autocomplete="current-password" required />
+      </label>
+      <button type="submit" class="btn-primary">Sign in</button>
+      <p id="login-error" class="error hidden"></p>
+    </form>
+  </div>
+
+  <div id="admin-app" class="admin-app hidden">
+    <header class="admin-header">
+      <div>
+        <h1>Document manager</h1>
+        <p>Upload brochures and policy PDFs for customer Q&amp;A.</p>
+      </div>
+      <button type="button" id="logout-btn" class="btn-ghost">Sign out</button>
+    </header>
+
+    <main class="admin-grid">
+      <section class="card">
+        <h2>Add product document</h2>
+        <form class="stack">
+          <label>
+            Product ID
+            <input type="text" id="product-id" placeholder="e.g. superstar" required />
+          </label>
+          <div class="row">
+            <label>
+              Document type
+              <select id="doc-type">
+                <option value="brochure">Brochure</option>
+                <option value="policy_wording">Policy wording</option>
+                <option value="claim_guide">Claim guide</option>
+                <option value="faq">FAQ</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+            <label>
+              Language
+              <select id="language">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+              </select>
+            </label>
+          </div>
+          <div class="tabs">
+            <button type="button" class="tab active" data-tab="url">From URL</button>
+            <button type="button" class="tab" data-tab="file">Upload file</button>
+          </div>
+          <div id="tab-url" class="tab-panel active">
+            <label>
+              PDF URL
+              <input type="url" id="pdf-url" placeholder="https://…/brochure.pdf" />
+            </label>
+            <button type="button" id="ingest-url-btn" class="btn-primary">Add from URL</button>
+          </div>
+          <div id="tab-file" class="tab-panel">
+            <label class="file-drop" id="file-drop">
+              <input type="file" id="pdf-file" accept=".pdf" />
+              <span>Drop PDF here or click to browse</span>
+              <small id="file-name"></small>
+            </label>
+            <button type="button" id="upload-file-btn" class="btn-primary">Upload PDF</button>
+          </div>
+        </form>
+        <div id="admin-result" class="result hidden"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Your products</h2>
+          <button type="button" id="refresh-products" class="btn-ghost">Refresh</button>
+        </div>
+        <div id="products-list" class="products-list">
+          <p class="muted">Loading…</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

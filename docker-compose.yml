@@ -1,0 +1,43 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-all-MiniLM-L6-v2}
+      CHUNK_SIZE: ${CHUNK_SIZE:-800}
+      CHUNK_OVERLAP: ${CHUNK_OVERLAP:-100}
+      TOP_K: ${TOP_K:-5}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-changeme}
+      USE_OLLAMA: ${USE_OLLAMA:-false}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
+      OLLAMA_TIMEOUT: ${OLLAMA_TIMEOUT:-45}
+      OLLAMA_TOP_K: ${OLLAMA_TOP_K:-5}
+      OLLAMA_CONTEXT_CHUNKS: ${OLLAMA_CONTEXT_CHUNKS:-2}
+      OLLAMA_MAX_CHUNK_CHARS: ${OLLAMA_MAX_CHUNK_CHARS:-400}
+      OLLAMA_NUM_PREDICT: ${OLLAMA_NUM_PREDICT:-150}
+      OLLAMA_NUM_CTX: ${OLLAMA_NUM_CTX:-1536}
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:-10m}
+      OLLAMA_CONFIDENCE_THRESHOLD: ${OLLAMA_CONFIDENCE_THRESHOLD:-0.72}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    environment:
+      OLLAMA_KEEP_ALIVE: "-1"
+    volumes:
+      - ollama_data:/root/.ollama
+    profiles:
+      - ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_data:

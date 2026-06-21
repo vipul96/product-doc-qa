@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Policy Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/customer.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-badge">Health Insurance</div>
+      <h1>Your Policy Assistant</h1>
+      <p>Get clear answers about your plan — coverage, benefits, waiting periods, and more.</p>
+    </header>
+
+    <main class="chat-shell">
+      <section class="chat-panel">
+        <form id="query-form" class="ask-form">
+          <label class="field">
+            <span>Select your plan</span>
+            <select id="query-product" required>
+              <option value="">Choose a product…</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>What would you like to know?</span>
+            <textarea
+              id="question"
+              rows="2"
+              placeholder="e.g. What is Hospicash?"
+              required
+            ></textarea>
+          </label>
+
+          <div class="chips">
+            <button type="button" class="chip" data-q="What is Hospicash?">Hospicash</button>
+            <button type="button" class="chip" data-q="What is the sum insured?">Sum insured</button>
+            <button type="button" class="chip" data-q="What is the waiting period for pre-existing diseases?">Waiting period</button>
+            <button type="button" class="chip" data-q="How do I file a cashless claim?">Cashless claim</button>
+          </div>
+
+          <button type="submit" id="ask-btn" class="btn-ask">
+            <span>Get answer</span>
+          </button>
+        </form>
+
+        <div id="chat-thread" class="chat-thread hidden">
+          <div class="bubble bubble-user">
+            <span class="bubble-label">You</span>
+            <p id="user-msg"></p>
+          </div>
+          <div class="bubble bubble-bot">
+            <span class="bubble-label">Assistant</span>
+            <p id="bot-msg"></p>
+          </div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <p>Finding the best answer for you…</p>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon">💬</div>
+          <p>Pick a plan and ask a question to get started.</p>
+        </div>
+      </section>
+
+      <aside class="trust-panel">
+        <h3>We help with</h3>
+        <ul>
+          <li>Coverage &amp; benefits</li>
+          <li>Sum insured options</li>
+          <li>Waiting periods</li>
+          <li>Claims &amp; cashless</li>
+        </ul>
+        <p class="trust-note">Answers are based on your official product brochure.</p>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>Need help with your policy? Ask us anything about your plan.</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/js/customer.js"></script>
+</body>
+</html>
